@@ -1,0 +1,11 @@
+# Local IaC state and credentials
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+.env
+.env.*
+*.pem
+*.key
+__pycache__/

@@ -1,0 +1,12 @@
+flowchart LR
+    PR["Pull request"] --> VAL["Validate - fmt, tflint, policy scan"]
+    VAL --> PLAN["Plan per changed layer"]
+    PLAN --> DEV["Apply dev"]
+    DEV --> TST["Apply tst"]
+    TST --> APPR{"Manual approval"}
+    APPR --> PRD["Apply prd"]
+    subgraph LAYERS["Apply order within each environment"]
+        L0["00 foundation"] --> L1["10 network"] --> L2["20 workspace"] --> L3["30 account"] --> L4["40 unity catalog"] --> L5["50 workspace config"]
+    end
+    DEV -.-> LAYERS
+    L5 --> DAB["Workloads via Declarative Automation Bundles"]

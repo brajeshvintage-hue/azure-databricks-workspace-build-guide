@@ -1,0 +1,28 @@
+flowchart TB
+    ONP["On-prem data center - users, sources, DNS"]
+    subgraph HUB["Hub VNet"]
+        GW["ExpressRoute / VPN gateway"]
+        FW["Azure Firewall - AzureFirewallSubnet /26"]
+        RES["DNS Private Resolver - inbound /28, outbound /28"]
+        TPE["Transit PE subnet /27 - front-end PE, browser auth PE"]
+        ZONES["Private DNS zones linked to hub and spokes"]
+    end
+    subgraph SDEV["Spoke - BU dev workspace /23"]
+        DH["Host /25"]
+        DC["Container /25"]
+        DP["PE /26 - back-end, storage, KV"]
+    end
+    subgraph SPRD["Spoke - BU prd workspace /22"]
+        PH["Host /24"]
+        PC["Container /24"]
+        PP["PE /26 - back-end, storage, KV, SQL"]
+    end
+    ONP <-->|"ExpressRoute"| GW
+    GW --- FW
+    HUB <-->|"VNet peering"| SDEV
+    HUB <-->|"VNet peering"| SPRD
+    DH -->|"UDR default IPv4 route"| FW
+    PH -->|"UDR default IPv4 route"| FW
+    FW -->|"allow-listed egress"| NET["Internet - SaaS, package repos"]
+    ONP -->|"conditional forward privatelink zones"| RES
+    RES --- ZONES

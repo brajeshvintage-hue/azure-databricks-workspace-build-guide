@@ -1,0 +1,92 @@
+flowchart LR
+    subgraph CORP["Corporate network / on-prem"]
+        U["Users - browser, BI tools"]
+        ORCH["Scheduler / orchestrator"]
+        SRC["On-prem source systems"]
+        ODNS["Corporate DNS"]
+    end
+    subgraph ENTRA["Microsoft Entra ID"]
+        EUSR["Users and persona groups"]
+        ESP["Service principals - mgmt, deploy, orch, bi"]
+        CA["Conditional Access + MFA"]
+        PIM["PIM - admin groups"]
+    end
+    subgraph CICD["CI/CD"]
+        ADO["Azure DevOps / GitHub"]
+        TF["Terraform + Declarative Automation Bundles"]
+    end
+    subgraph AZ["Azure subscription - region"]
+        subgraph HUB["Hub VNet"]
+            ER["ExpressRoute / VPN gateway"]
+            FW["Azure Firewall"]
+            DNSR["DNS Private Resolver"]
+            PDNS["Private DNS zones - azuredatabricks, dfs, blob, vault, sql"]
+            FEPE["Front-end PE - databricks_ui_api"]
+            BAPE["Browser auth PE - browser_authentication"]
+        end
+        subgraph SPOKE["Spoke VNet - one per BU / env workspace"]
+            HOST["Host subnet - delegated, NSG"]
+            CONT["Container subnet - delegated, NSG"]
+            NAT["NAT gateway or UDR to firewall"]
+            subgraph PESN["Private endpoint subnet"]
+                BEPE["Back-end PE - databricks_ui_api"]
+                STPE["Storage PEs - dfs / blob"]
+                KVPE["Key Vault PE"]
+                SQLPE["Synapse / SQL PE"]
+            end
+        end
+        subgraph RG["BU resource group"]
+            ADLS["ADLS Gen2 - UC catalog storage"]
+            WSST["Workspace storage account - firewall on"]
+            AC["Access Connector - managed identity"]
+            KV["Key Vault - CMK keys, secrets"]
+            SYN["Synapse / Azure SQL"]
+        end
+    end
+    subgraph DBX["Azure Databricks control plane"]
+        WEB["Workspace web app + REST API"]
+        SCC["Secure cluster connectivity relay"]
+        ACCT["Account console - identity, NCC, metastore assignment"]
+        UC["Unity Catalog metastore - one per region"]
+    end
+    subgraph SLS["Databricks serverless compute plane"]
+        SQLW["Serverless SQL warehouses, jobs, notebooks"]
+        NCC["NCC private endpoints"]
+    end
+    subgraph EXT["External SaaS / internet"]
+        SNOW["Snowflake and other SaaS"]
+        PKG["PyPI / Maven or internal mirror"]
+    end
+    U -->|"1 HTTPS over ExpressRoute"| ER
+    ER --> FEPE --> WEB
+    U -.->|"2 SSO sign-in"| CA
+    U -.->|"2 SSO callback"| BAPE
+    ORCH -->|"3 REST API, OAuth M2M"| FEPE
+    ODNS -->|"conditional forward"| DNSR --> PDNS
+    HOST ---|"4 intra-cluster Spark"| CONT
+    HOST -->|"5 compute to control plane"| BEPE --> SCC
+    HOST -->|"6 data access"| STPE
+    STPE --> ADLS
+    STPE --> WSST
+    HOST -->|"7 JDBC via hub"| ER
+    ER -->|"ExpressRoute"| SRC
+    HOST --> SQLPE --> SYN
+    HOST -->|"8 internet egress"| NAT
+    NAT --> FW
+    FW --> SNOW
+    FW --> PKG
+    SQLW --> NCC -->|"9 serverless private access"| ADLS
+    NCC --> WSST
+    UC -->|"10 storage credential"| AC
+    AC -->|"Storage Blob Data Contributor"| ADLS
+    WEB --- UC
+    WEB -->|"11 CMK, secret scopes"| KVPE
+    KVPE --> KV
+    EUSR -->|"12 automatic identity management"| ACCT
+    ESP --> ACCT
+    ADO --> TF
+    TF -.->|"13 workload identity federation"| ESP
+    TF -->|"azurerm"| RG
+    TF -->|"azurerm"| SPOKE
+    TF -->|"databricks provider"| ACCT
+    TF -->|"databricks provider"| WEB

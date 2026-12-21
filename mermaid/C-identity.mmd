@@ -1,0 +1,42 @@
+flowchart TB
+    subgraph ENTRA["Microsoft Entra ID - source of truth"]
+        PG["Persona groups per BU / env - owner, engineer, analyst, support"]
+        AGR["Admin groups - account, metastore, workspace"]
+        ESP["Entra SPs - mgmt, deploy, orch, bi"]
+        PIM["PIM - just-in-time admin membership"]
+        CA["Conditional Access + MFA"]
+    end
+    subgraph ACCOUNT["Databricks account"]
+        AIM["Automatic identity management"]
+        AG["Account groups"]
+        ASP["Service principals - Entra-managed + Databricks-managed jobs SP"]
+        ROLES["Account admin, metastore admin"]
+    end
+    subgraph WS["Workspace - identity federated"]
+        ENT["Entitlements - workspace access, SQL access, no cluster create for users"]
+        PERM["Object permissions - cluster policies, warehouses, jobs, dashboards"]
+        RUNAS["Jobs and pipelines run as jobs SP"]
+    end
+    subgraph UCG["Unity Catalog"]
+        BIND["Workspace bindings - catalog, credential, location"]
+        GR["Grants - catalog, schema, table, volume"]
+        OWN["Ownership - groups and SPs only"]
+        ABAC["Governed tags, ABAC, row filters, column masks"]
+    end
+    PG --> AIM
+    AGR --> AIM
+    ESP --> AIM
+    PIM --> AGR
+    CA -.->|"enforced at sign-in"| WS
+    AIM --> AG
+    AIM --> ASP
+    AGR --> ROLES
+    AG --> ENT
+    AG --> PERM
+    AG --> GR
+    ASP --> PERM
+    ASP --> RUNAS
+    ASP --> GR
+    ASP --> OWN
+    BIND --> GR
+    GR --> ABAC

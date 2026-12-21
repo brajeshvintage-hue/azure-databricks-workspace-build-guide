@@ -1,0 +1,32 @@
+flowchart TB
+    MS["Metastore - one per region"]
+    SC["Storage credential - Access Connector MI"]
+    ELD["External location - bu_env_data"]
+    ELL["External location - bu_env_landing, file events"]
+    CAT["Catalog bu_env - isolated, bound to BU workspace"]
+    SBX["Catalog byod_env - sandbox / POC"]
+    S1["Schema i_source - ingestion"]
+    S2["Schema c_domain - curated"]
+    S3["Schema p_product - consumption"]
+    OBJ["Tables, views, volumes, functions, models"]
+    VOL["External volume - landing files"]
+    CONN["Connections - Synapse, Snowflake, JDBC"]
+    FC["Foreign catalogs - read-only federation"]
+    DS["Delta Sharing - shares, recipients"]
+    MS --> SC
+    SC --> ELD
+    SC --> ELL
+    MS --> CAT
+    MS --> SBX
+    ELD -->|"MANAGED LOCATION"| CAT
+    CAT --> S1
+    CAT --> S2
+    CAT --> S3
+    S1 --> OBJ
+    S2 --> OBJ
+    S3 --> OBJ
+    ELL --> VOL
+    S1 --> VOL
+    MS --> CONN
+    CONN --> FC
+    MS --> DS
