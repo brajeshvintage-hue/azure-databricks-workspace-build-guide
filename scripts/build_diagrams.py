@@ -127,8 +127,8 @@ def D(name,title,subtitle,note):return Diagram(name,title,subtitle,note)
 
 
 
-# Genie diagram A: split-plane topology, preserve primary numbered paths.
-d=D("A-platform-architecture","Azure Databricks | end-to-end platform architecture","Source: Genie diagram A | private connectivity, identity, governed storage and CI/CD","Conceptual source reconstruction; full numbered flow table and Mermaid definitions are in the transcript.")
+# Architecture diagram A: split-plane topology, preserve primary numbered paths.
+d=D("A-platform-architecture","Azure Databricks | end-to-end platform architecture","Architecture view A | private connectivity, identity, governed storage and CI/CD","Conceptual source reconstruction; full numbered flow table and Mermaid definitions are in the transcript.")
 d.group(35,125,395,150,"Microsoft Entra ID","tenant")
 d.node(125,163,"groups","Persona groups",size=40,width=150)
 d.node(315,163,"sp","Service principals","CA / MFA / PIM",size=40,width=190)
@@ -188,7 +188,7 @@ d.edge([(624,211),(616,211),(616,260),(440,260),(440,184),(335,184)],"auth","13 
 d.save()
 
 # B: hub-spoke, explicit subnet boundaries and generic prefix lengths.
-d=D("B-hub-spoke","Azure Databricks | hub-spoke network topology","Source: Genie diagram B | shared connectivity and separate DEV / PRD spoke VNets","Prefix lengths are illustrative, not actual organization CIDRs. Actual routing and connectivity require validation.")
+d=D("B-hub-spoke","Azure Databricks | hub-spoke network topology","Architecture view B | shared connectivity and separate DEV / PRD spoke VNets","Prefix lengths are illustrative, not actual organization CIDRs. Actual routing and connectivity require validation.")
 d.group(35,180,236,575,"On-prem data center","external")
 d.node(153,260,"users","Users",size=60,width=210)
 d.logical(153,420,200,73,"Enterprise DNS","Conditional forwarder")
@@ -230,7 +230,7 @@ d.edge([(583,404),(820,404),(820,121),(1180,121)],"data","Allow-listed internet 
 d.save()
 
 # C: federated identity view; grouped grants and permissions.
-d=D("C-identity","Azure Databricks | identity and access model","Source: Genie diagram C | Entra source of truth, account federation, workspace privileges and UC","Group-based authorization and separation of deployment and job identities; original source retained in Mermaid.")
+d=D("C-identity","Azure Databricks | identity and access model","Architecture view C | Entra source of truth, account federation, workspace privileges and UC","Group-based authorization and separation of deployment and job identities; original source retained in Mermaid.")
 d.group(35,145,355,660,"Microsoft Entra ID","tenant")
 d.node(212,205,"groups","Persona groups","Owner, engineer, analyst, support",size=53,width=330)
 d.node(121,365,"pim","PIM","JIT membership",size=46,width=140)
@@ -271,7 +271,7 @@ d.edge([(212,760),(212,784),(967,784),(967,805)],"auth","CA / MFA at sign-in",(6
 d.save()
 
 # D: object model. Do not use invented Azure icons for logical UC objects.
-d=D("D-unity-catalog","Azure Databricks | Unity Catalog object hierarchy","Source: Genie diagram D | storage credentials, catalog bindings and governed schemas","External locations and catalog bindings control authorization; Azure icons are used only for real Azure resources.")
+d=D("D-unity-catalog","Azure Databricks | Unity Catalog object hierarchy","Architecture view D | storage credentials, catalog bindings and governed schemas","External locations and catalog bindings control authorization; Azure icons are used only for real Azure resources.")
 d.group(35,125,280,705,"Azure storage resources","rg","resource-group")
 d.node(175,215,"mi","Access Connector","Managed identity",size=65,width=250)
 d.node(175,500,"storage","ADLS Gen2","data / landing",size=70,width=250)
@@ -313,7 +313,7 @@ d.edge([(210,535),(330,535),(330,507),(365,507)],"data")
 d.save()
 
 # E: release stages and six separately managed Terraform root layers.
-d=D("E-deployment","Azure Databricks | deployment pipeline and IaC layers","Source: Genie diagram E and section 3.7 | independent state, identities and approval gates","Protected production identity and manual approval. Diagram is a design, not an executed Terraform deployment.")
+d=D("E-deployment","Azure Databricks | deployment pipeline and IaC layers","Architecture view E and section 3.7 | independent state, identities and approval gates","Protected production identity and manual approval. Diagram is a design, not an executed Terraform deployment.")
 d.group(35,145,1530,275,"CI/CD promotion pipeline","logical","devops")
 for x,title,detail in [(150,"Pull request","Code review"),(365,"Validate","fmt / tflint / policy"),(580,"Plan","Per changed layer"),(795,"Apply dev","Merge to main"),(1010,"Apply tst","After dev"),(1225,"Manual approval","Change ticket"),(1440,"Apply prd","Protected stage")]:
     d.logical(x,250,190,83,title,detail)

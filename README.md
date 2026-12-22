@@ -62,7 +62,7 @@ terraform/        # Layer design, module contracts and release model
 
 ## Status and source
 
-- [Full sanitized source transcript](docs/source/Azure_Databricks_Genie_Source_Transcript.md) preserves the source tables, settings, and original Mermaid definitions. A few cropped labels were reconstructed from adjacent text.
+- [Full sanitized source transcript](docs/source/Azure_Databricks_Workspace_Source_Transcript.md) preserves the source tables, settings, and original Mermaid definitions. A few cropped labels were reconstructed from adjacent text.
 - [Official documentation references from the guide](docs/07-references.md) are preserved for subsequent technical verification.
 - All organization-specific names and identifiers are removed. Subnet prefix lengths and naming patterns are illustrative; no original screenshots are published.
 - Azure architecture icons: [asset provenance](diagrams/icons/README.md). Diagrams are original conceptual reconstructions, not official Azure product diagrams. No live deployment or technical validation has been performed.

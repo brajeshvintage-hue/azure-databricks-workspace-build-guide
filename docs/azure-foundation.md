@@ -3,10 +3,10 @@
 This appendix retains the earlier consolidated Word document, including details that overlap the main guide. It is a separate source transcription, not a technical correction to Sections 0–7.
 
 
-Phase 1 • Genie workspace guidance • Source transcription
+Phase 1 • Workspace architecture guidance • Source transcription
 
 
-Genie describes seven foundation parts, followed by hardening and a network-team handoff checklist. Actual workspace networking was not visible to Genie. This document preserves the supplied guidance, not independently verified configuration. Company-specific identifiers are replaced with placeholders; cropped text is marked.
+The reference describes seven foundation parts, followed by hardening and a network-team handoff checklist. Actual workspace networking was not available for verification. This document preserves the supplied guidance, not independently verified configuration. Company-specific identifiers are replaced with placeholders; cropped text is marked.
 
 ## 1. Subscription and resource groups
 
@@ -42,12 +42,12 @@ Genie describes seven foundation parts, followed by hardening and a network-team
 | VNet injection | Customer or network team | Yes, both host and container subnets |
 
 
-Delegation alone does not inject anything; both subnets must be delegated and referenced during workspace creation. Genie states the VNet choice is fixed at creation.
+Delegation alone does not inject anything; both subnets must be delegated and referenced during workspace creation. The source guidance states the VNet choice is fixed at creation.
 
 ### 2.2 Host subnet vs. container subnet
 
 
-Genie describes each cluster VM as having two network cards (NICs), one in each subnet, consuming one IP per subnet per node.
+The source guidance describes each cluster VM as having two network cards (NICs), one in each subnet, consuming one IP per subnet per node.
 
 - Host subnet (also called public): carries the VM’s own traffic.
   - Secure Cluster Connectivity to the control plane (via relay or back-end Private Link).
@@ -86,12 +86,12 @@ Genie describes each cluster VM as having two network cards (NICs), one in each 
 5. Serverless compute uses neither subnet; its outbound traffic goes through the NCC configuration described earlier.
 
 
-Source note: Sections 2.1–2.2 and the network-team guidance reproduce Genie’s screenshots, not independently verified requirements. NAT gateway and firewall routing are alternative egress designs in Section 6; the text preserves Genie’s wording.
+Source note: Sections 2.1–2.2 and the network-team guidance reproduce the source screenshots, not independently verified requirements. NAT gateway and firewall routing are alternative egress designs in Section 6; the text preserves the original reference wording.
 
 ### 2.3 Subnet IP address and CIDR planning
 
 
-Source: Genie draft IP plan. The 40-node peak is an assumption, not measured; Genie reported insufficient USE SCHEMA access on system.compute. Two observed job clusters were estimated at about 12 nodes. Actual address ranges and business-unit identifiers are replaced with placeholders.
+Source: illustrative draft IP plan. The 40-node peak is an assumption, not measured; The source reports insufficient USE SCHEMA access on system.compute to confirm the peak. Two observed job clusters were estimated at about 12 nodes. Actual address ranges and business-unit identifiers are replaced with placeholders.
 
 #### Sizing rules
 
@@ -148,7 +148,7 @@ A /26 (59 usable IPs) per workspace. Typical endpoints: one back-end Private Lin
 #### Assumptions to confirm
 
 - 40-node peak is per workspace; if total across BUs, split by BU share.
-- One workspace per BU per environment; if BUs share a workspace, Genie suggests a single /22 per environment.
+- One workspace per BU per environment; if BUs share a workspace, the source suggests a single /22 per environment.
 - Growth factors 1.5× non-production and 2× production; raise if new sources are planned.
 - BU C represents the additional catalog; omit if it is only a sandbox catalog.
 
@@ -237,4 +237,4 @@ Ask the account administrator for USE SCHEMA and SELECT on system.compute to rep
 - Azure Policy exemption for the managed resource group, quotas raised, resource providers registered
 - Test from a cluster: DNS returns private IPs; nc -vz to SAP HANA, Synapse and Snowflake succeeds; workspace UI loads only over the corporate network
 
-[Full source transcript](source/Azure_Databricks_Genie_Source_Transcript.md).
+[Full source transcript](source/Azure_Databricks_Workspace_Source_Transcript.md).

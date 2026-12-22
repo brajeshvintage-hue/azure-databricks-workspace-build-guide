@@ -8,7 +8,7 @@ Logical account, control and compute planes, classic networking, managed identit
 
 - [Related guide chapter](../docs/01-reference-architecture.md)
 - [Full architecture flow tables](../docs/01-reference-architecture.md)
-- [Original sanitized source transcript](../docs/source/Azure_Databricks_Genie_Source_Transcript.md)
+- [Original sanitized source transcript](../docs/source/Azure_Databricks_Workspace_Source_Transcript.md)
 
 ## Editable sources
 

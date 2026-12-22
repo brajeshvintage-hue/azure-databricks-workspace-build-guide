@@ -8,7 +8,7 @@ Entra identity federation, group membership, service principals, entitlements an
 
 - [Related guide chapter](../docs/02-architect-design-decisions.md)
 - [Full architecture flow tables](../docs/01-reference-architecture.md)
-- [Original sanitized source transcript](../docs/source/Azure_Databricks_Genie_Source_Transcript.md)
+- [Original sanitized source transcript](../docs/source/Azure_Databricks_Workspace_Source_Transcript.md)
 
 ## Editable sources
 

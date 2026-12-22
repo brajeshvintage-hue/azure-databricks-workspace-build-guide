@@ -8,7 +8,7 @@ Storage credentials, external locations, catalog and schema ownership, grants an
 
 - [Related guide chapter](../docs/03-platform-engineer-build.md)
 - [Full architecture flow tables](../docs/01-reference-architecture.md)
-- [Original sanitized source transcript](../docs/source/Azure_Databricks_Genie_Source_Transcript.md)
+- [Original sanitized source transcript](../docs/source/Azure_Databricks_Workspace_Source_Transcript.md)
 
 ## Editable sources
 

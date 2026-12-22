@@ -1,6 +1,6 @@
 # 1. Reference architecture (summary)
 
-> Source-derived reference guidance. Not independently validated for a live environment; approve environment-specific changes before applying. [Full sanitized source](source/Azure_Databricks_Genie_Source_Transcript.md).
+> Source-derived reference guidance. Not independently validated for a live environment; approve environment-specific changes before applying. [Full sanitized source](source/Azure_Databricks_Workspace_Source_Transcript.md).
 
 - One Unity Catalog metastore per Azure region; all workspaces in that region attach to it.
 - One workspace per business unit and environment (or one shared workspace per environment with catalog-level isolation — an architect decision).
@@ -13,7 +13,7 @@
 
 ### 1.1 Architecture diagrams
 
-Genie supplied Mermaid diagrams for GitHub, Azure DevOps wiki, GitLab, VS Code (Markdown Preview Mermaid extension), Confluence (Mermaid macro), with export through https://mermaid.live. The relationships visible in those diagrams are preserved below.
+The reference includes Mermaid diagrams for GitHub, Azure DevOps wiki, GitLab, VS Code (Markdown Preview Mermaid extension), Confluence (Mermaid macro), with export through https://mermaid.live. The relationships visible in those diagrams are preserved below.
 
 #### Diagram A — End-to-end platform architecture
 

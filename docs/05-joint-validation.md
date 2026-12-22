@@ -1,6 +1,6 @@
 # 5. Validation (joint)
 
-> Source-derived reference guidance. Not independently validated for a live environment; approve environment-specific changes before applying. [Full sanitized source](source/Azure_Databricks_Genie_Source_Transcript.md).
+> Source-derived reference guidance. Not independently validated for a live environment; approve environment-specific changes before applying. [Full sanitized source](source/Azure_Databricks_Workspace_Source_Transcript.md).
 
 | Check | Expected result | Owner |
 |---|---|---|

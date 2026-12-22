@@ -1,8 +1,8 @@
 # 7. References
 
-> Source-derived reference guidance. Not independently validated for a live environment; approve environment-specific changes before applying. [Full sanitized source](source/Azure_Databricks_Genie_Source_Transcript.md).
+> Source-derived reference guidance. Not independently validated for a live environment; approve environment-specific changes before applying. [Full sanitized source](source/Azure_Databricks_Workspace_Source_Transcript.md).
 
-These links were transcribed from the Genie source, not independently checked.
+These links were transcribed from the source reference, not independently checked.
 
 - [VNet injection](https://learn.microsoft.com/azure/databricks/security/network/classic/vnet-inject)
 - [User-defined routes](https://learn.microsoft.com/azure/databricks/security/network/classic/udr)
