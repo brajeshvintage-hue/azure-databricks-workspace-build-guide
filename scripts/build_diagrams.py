@@ -128,7 +128,7 @@ def D(name,title,subtitle,note):return Diagram(name,title,subtitle,note)
 
 
 # Architecture diagram A: split-plane topology, preserve primary numbered paths.
-d=D("A-platform-architecture","Azure Databricks | end-to-end platform architecture","Architecture view A | private connectivity, identity, governed storage and CI/CD","Conceptual source reconstruction; full numbered flow table and Mermaid definitions are in the transcript.")
+d=D("A-platform-architecture","Azure Databricks | end-to-end platform architecture","Architecture view A | private connectivity, identity, governed storage and CI/CD","Architecture reference; see the connectivity matrix and editable Mermaid diagrams in the comprehensive guide.")
 d.group(35,125,395,150,"Microsoft Entra ID","tenant")
 d.node(125,163,"groups","Persona groups",size=40,width=150)
 d.node(315,163,"sp","Service principals","CA / MFA / PIM",size=40,width=190)
@@ -188,7 +188,7 @@ d.edge([(624,211),(616,211),(616,260),(440,260),(440,184),(335,184)],"auth","13 
 d.save()
 
 # B: hub-spoke, explicit subnet boundaries and generic prefix lengths.
-d=D("B-hub-spoke","Azure Databricks | hub-spoke network topology","Architecture view B | shared connectivity and separate DEV / PRD spoke VNets","Prefix lengths are illustrative, not actual organization CIDRs. Actual routing and connectivity require validation.")
+d=D("B-hub-spoke","Azure Databricks | hub-spoke network topology","Architecture view B | shared connectivity and separate DEV / PRD spoke VNets","Prefix lengths are illustrative. Actual routing and connectivity require validation.")
 d.group(35,180,236,575,"On-prem data center","external")
 d.node(153,260,"users","Users",size=60,width=210)
 d.logical(153,420,200,73,"Enterprise DNS","Conditional forwarder")
@@ -230,7 +230,7 @@ d.edge([(583,404),(820,404),(820,121),(1180,121)],"data","Allow-listed internet 
 d.save()
 
 # C: federated identity view; grouped grants and permissions.
-d=D("C-identity","Azure Databricks | identity and access model","Architecture view C | Entra source of truth, account federation, workspace privileges and UC","Group-based authorization and separation of deployment and job identities; original source retained in Mermaid.")
+d=D("C-identity","Azure Databricks | identity and access model","Architecture view C | Entra source of truth, account federation, workspace privileges and UC","Group-based authorization and separation of deployment and job identities; editable Mermaid definitions included.")
 d.group(35,145,355,660,"Microsoft Entra ID","tenant")
 d.node(212,205,"groups","Persona groups","Owner, engineer, analyst, support",size=53,width=330)
 d.node(121,365,"pim","PIM","JIT membership",size=46,width=140)

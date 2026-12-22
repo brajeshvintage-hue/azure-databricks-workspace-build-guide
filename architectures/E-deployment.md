@@ -8,10 +8,10 @@ Six Terraform design layers, provider identities, state, approval gates and work
 
 - [Related guide chapter](../docs/03-platform-engineer-build.md)
 - [Full architecture flow tables](../docs/01-reference-architecture.md)
-- [Original sanitized source transcript](../docs/source/Azure_Databricks_Workspace_Source_Transcript.md)
+- [Complete workspace build guide](../docs/reference/workspace-build-guide.md)
 
 ## Editable sources
 
 [Mermaid](../mermaid/E-deployment.mmd) · [SVG](../diagrams/E-deployment.svg) · [Draw.io](../diagrams/E-deployment.drawio) · [PNG](../diagrams/E-deployment.png)
 
-This conceptual design is reconstructed from source diagram E; some associations are summarized. It does not represent a confirmed deployed workspace.
+This architecture view summarizes key design relationships. Confirm the target environment against the validation checklist before implementation.

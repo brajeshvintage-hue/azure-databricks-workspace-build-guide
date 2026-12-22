@@ -1,6 +1,6 @@
 # 2. Architect view — design decisions
 
-> Source-derived reference guidance. Not independently validated for a live environment; approve environment-specific changes before applying. [Full sanitized source](source/Azure_Databricks_Workspace_Source_Transcript.md).
+> Reference design — validate environment-specific settings before implementation. [Complete workspace build guide](reference/workspace-build-guide.md).
 
 The architect records each decision below before build starts. These decisions are hard or impossible to change later.
 
@@ -27,7 +27,7 @@ The architect records each decision below before build starts. These decisions a
 | Entra group | `<prefix>_<platform>_<bu>_<persona>_<env>` (no spaces) |
 | Service principal | `sp-<org>-<platform>-<bu>-<env>-<purpose>` |
 
-Company-specific example column omitted; generic patterns retained.
+Naming patterns are illustrative and can be adapted to enterprise standards.
 
 ### 2.3 Network security posture
 

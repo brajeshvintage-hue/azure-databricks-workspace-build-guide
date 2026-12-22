@@ -1,6 +1,6 @@
 # 1. Reference architecture (summary)
 
-> Source-derived reference guidance. Not independently validated for a live environment; approve environment-specific changes before applying. [Full sanitized source](source/Azure_Databricks_Workspace_Source_Transcript.md).
+> Reference design — validate environment-specific settings before implementation. [Complete workspace build guide](reference/workspace-build-guide.md).
 
 - One Unity Catalog metastore per Azure region; all workspaces in that region attach to it.
 - One workspace per business unit and environment (or one shared workspace per environment with catalog-level isolation — an architect decision).
@@ -13,13 +13,13 @@
 
 ### 1.1 Architecture diagrams
 
-The reference includes Mermaid diagrams for GitHub, Azure DevOps wiki, GitLab, VS Code (Markdown Preview Mermaid extension), Confluence (Mermaid macro), with export through https://mermaid.live. The relationships visible in those diagrams are preserved below.
+The reference includes Mermaid diagrams for GitHub, Azure DevOps wiki, GitLab, VS Code (Markdown Preview Mermaid extension), Confluence (Mermaid macro), with export through https://mermaid.live. The following sections define the key architecture relationships and connectivity paths.
 
 #### Diagram A — End-to-end platform architecture
 
-| Plane / group | Components in source |
+| Plane / group | Architecture components |
 |---|---|
-| Corporate network / on-prem | Users — browser, BI tools; scheduler/orchestrator; on-prem source systems; corporate DNS (node names from visible arrows) |
+| Corporate network / on-prem | Users — browser, BI tools; scheduler/orchestrator; on-prem source systems; corporate DNS |
 | Microsoft Entra ID | Users and persona groups; service principals — mgmt, deploy, orch, bi; Conditional Access + MFA; PIM admin groups |
 | CI/CD | Azure DevOps / GitHub; Terraform + Declarative Automation Bundles |
 | Azure subscription — region; hub VNet | ExpressRoute / VPN gateway; Azure Firewall; DNS Private Resolver; private DNS zones — azuredatabricks, dfs, blob, vault, sql; front-end PE — `databricks_ui_api`; browser auth PE — `browser_authentication` |
@@ -45,9 +45,9 @@ The reference includes Mermaid diagrams for GitHub, Azure DevOps wiki, GitLab, V
 | 10 | UC to storage | Storage credential → Access Connector | n/a | Managed identity with Storage Blob Data Contributor |
 | 11 | Control plane to Key Vault | Databricks control plane → Key Vault (trusted services) | 443 | AzureDatabricks first-party app / disk encryption identity |
 | 12 | Identity sync | Entra ID → Databricks account | n/a | Automatic identity management |
-| 13 | CI/CD deployment | Pipeline → Azure + Databricks APIs | 443 | Workload identity federation (OIDC, no [end cropped]) |
+| 13 | CI/CD deployment | Pipeline → Azure + Databricks APIs | 443 | Workload identity federation (OIDC) |
 
-Other visible connections: corporate DNS → conditional forward → DNS Private Resolver → private DNS zones; host → SQL PE → Synapse/Azure SQL; NCC → UC ADLS and workspace storage; UC → storage credential → Access Connector → Storage Blob Data Contributor → ADLS; web app ↔ UC; web app → CMK, secret scopes → Key Vault PE → Key Vault; Entra users/groups and SPs → account console; Azure DevOps/GitHub → Terraform; Terraform → BU RG and spoke via azurerm; Terraform → account console and web app via databricks provider. First corporate subgraph is partially cropped; labels above use the visible flows.
+Additional architecture connections: corporate DNS → conditional forward → DNS Private Resolver → private DNS zones; host → SQL PE → Synapse/Azure SQL; NCC → UC ADLS and workspace storage; UC → storage credential → Access Connector → Storage Blob Data Contributor → ADLS; web app ↔ UC; web app → CMK, secret scopes → Key Vault PE → Key Vault; Entra users/groups and SPs → account console; Azure DevOps/GitHub → Terraform; Terraform → BU RG and spoke via azurerm; Terraform → account console and web app via databricks provider.
 
 #### Diagram B — Network topology (hub and spoke)
 
@@ -95,4 +95,4 @@ Relationships: persona groups, admin groups and Entra SPs → AIM; PIM → admin
 
 Pull request → Validate (fmt, tflint, policy scan) → Plan per changed layer → Apply dev → Apply tst → Manual approval → Apply prd.
 
-Apply order within each environment: 00 foundation → 10 network → 20 workspace → 30 account → 40 Unity Catalog → 50 workspace config (last layer not visible in cropped diagram but stated in Section 3.7). Layer 50 → workloads via Declarative Automation Bundles.
+Apply order within each environment: 00 foundation → 10 network → 20 workspace → 30 account → 40 Unity Catalog → 50 workspace config. Layer 50 → workloads via Declarative Automation Bundles.

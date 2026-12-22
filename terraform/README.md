@@ -1,6 +1,6 @@
 # Terraform deployment architecture
 
-> Design only. No deployable Terraform modules, credentials, environment values or pipeline definitions are included at this stage. This layout and interface contract are transcribed from the source guide and have not been tested.
+> Design only. No deployable Terraform modules, credentials, environment values or pipeline definitions are included at this stage. This document defines the intended module layout and interfaces; runtime testing is pending.
 
 ![Six-layer deployment design](../diagrams/E-deployment.png)
 

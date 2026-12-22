@@ -1,6 +1,6 @@
 # 5. Validation (joint)
 
-> Source-derived reference guidance. Not independently validated for a live environment; approve environment-specific changes before applying. [Full sanitized source](source/Azure_Databricks_Workspace_Source_Transcript.md).
+> Reference design — validate environment-specific settings before implementation. [Complete workspace build guide](reference/workspace-build-guide.md).
 
 | Check | Expected result | Owner |
 |---|---|---|

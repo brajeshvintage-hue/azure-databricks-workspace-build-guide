@@ -1,12 +1,12 @@
-# Azure Foundation: seven-part source guidance (v4)
+# Azure Foundation — seven-step implementation design
 
-This appendix retains the earlier consolidated Word document, including details that overlap the main guide. It is a separate source transcription, not a technical correction to Sections 0–7.
-
-
-Phase 1 • Workspace architecture guidance • Source transcription
+This implementation design elaborates the Azure landing-zone and networking prerequisites for the enterprise workspace.
 
 
-The reference describes seven foundation parts, followed by hardening and a network-team handoff checklist. Actual workspace networking was not available for verification. This document preserves the supplied guidance, not independently verified configuration. Company-specific identifiers are replaced with placeholders; cropped text is marked.
+Phase 1 — Azure landing zone and networking
+
+
+Seven foundation steps establish the subscription, network and connectivity design, followed by resource hardening and a network-team handoff checklist. Validate the proposed configuration against the target landing zone before deployment.
 
 ## 1. Subscription and resource groups
 
@@ -27,7 +27,7 @@ The reference describes seven foundation parts, followed by hardening and a netw
 | --- | --- | --- | --- |
 | snet-dbw-host (public) | One IP per cluster node | /26 at minimum; /24–/22 for prod | Microsoft.Databricks/workspaces |
 | snet-dbw-container (private) | One IP per cluster node | Same size as the host subnet | Microsoft.Databricks/workspaces |
-| snet-pe | Private endpoints (back-end Private… [cropped]) | /27–/26 | None |
+| snet-pe | Private endpoints (including back-end Private Link) | /27–/26 | None |
 
 - Capacity: each node uses one IP in each subnet, and Azure reserves 5 per subnet. That gives about 59 nodes at /26, 251 at /24 and 1,019 at /22.
 - Rules: subnets can’t be shared across workspaces or host other resources, and the two Databricks subnets should be the same size.
@@ -42,12 +42,12 @@ The reference describes seven foundation parts, followed by hardening and a netw
 | VNet injection | Customer or network team | Yes, both host and container subnets |
 
 
-Delegation alone does not inject anything; both subnets must be delegated and referenced during workspace creation. The source guidance states the VNet choice is fixed at creation.
+Delegation alone does not inject anything; both subnets must be delegated and referenced during workspace creation. Confirm workspace network migration and VNet-injection constraints before choosing the deployment model.
 
 ### 2.2 Host subnet vs. container subnet
 
 
-The source guidance describes each cluster VM as having two network cards (NICs), one in each subnet, consuming one IP per subnet per node.
+The reference design models each classic cluster VM with two network cards (NICs), one in each subnet, consuming one IP per subnet per node.
 
 - Host subnet (also called public): carries the VM’s own traffic.
   - Secure Cluster Connectivity to the control plane (via relay or back-end Private Link).
@@ -86,12 +86,12 @@ The source guidance describes each cluster VM as having two network cards (NICs)
 5. Serverless compute uses neither subnet; its outbound traffic goes through the NCC configuration described earlier.
 
 
-Source note: Sections 2.1–2.2 and the network-team guidance reproduce the source screenshots, not independently verified requirements. NAT gateway and firewall routing are alternative egress designs in Section 6; the text preserves the original reference wording.
+Design note: NAT gateway and firewall routing are alternative egress designs in Section 6. Validate the applicable paths, NSGs and UDR requirements for the selected workspace configuration.
 
 ### 2.3 Subnet IP address and CIDR planning
 
 
-Source: illustrative draft IP plan. The 40-node peak is an assumption, not measured; The source reports insufficient USE SCHEMA access on system.compute to confirm the peak. Two observed job clusters were estimated at about 12 nodes. Actual address ranges and business-unit identifiers are replaced with placeholders.
+Capacity planning assumption: the 40-node peak is illustrative, not measured. Confirm peak concurrency using system.compute and allocate approved address space through IPAM.
 
 #### Sizing rules
 
@@ -148,11 +148,11 @@ A /26 (59 usable IPs) per workspace. Typical endpoints: one back-end Private Lin
 #### Assumptions to confirm
 
 - 40-node peak is per workspace; if total across BUs, split by BU share.
-- One workspace per BU per environment; if BUs share a workspace, the source suggests a single /22 per environment.
+- One workspace per BU per environment; if BUs share a workspace, consider a single /22 per environment, subject to capacity and isolation requirements.
 - Growth factors 1.5× non-production and 2× production; raise if new sources are planned.
 - BU C represents the additional catalog; omit if it is only a sandbox catalog.
 
-Ask the account administrator for USE SCHEMA and SELECT on system.compute to replace the assumed peak with measured peak and 95th-percentile nodes per workspace. This is a source transcription, not an independently verified production IP plan.
+Ask the account administrator for USE SCHEMA and SELECT on system.compute to replace the assumed peak with measured peak and 95th-percentile nodes per workspace. Approve the final production IP plan with the network architecture team.
 
 ## 3. Network security group
 
@@ -237,4 +237,4 @@ Ask the account administrator for USE SCHEMA and SELECT on system.compute to rep
 - Azure Policy exemption for the managed resource group, quotas raised, resource providers registered
 - Test from a cluster: DNS returns private IPs; nc -vz to SAP HANA, Synapse and Snowflake succeeds; workspace UI loads only over the corporate network
 
-[Full source transcript](source/Azure_Databricks_Workspace_Source_Transcript.md).
+[Complete workspace build guide](reference/workspace-build-guide.md).

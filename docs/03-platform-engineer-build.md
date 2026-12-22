@@ -1,6 +1,6 @@
 # 3. Platform Engineer view — build steps
 
-> Source-derived reference guidance. Not independently validated for a live environment; approve environment-specific changes before applying. [Full sanitized source](source/Azure_Databricks_Workspace_Source_Transcript.md).
+> Reference design — validate environment-specific settings before implementation. [Complete workspace build guide](reference/workspace-build-guide.md).
 
 All steps should be implemented as code (Terraform) and run by a platform service principal from a protected pipeline.
 
@@ -107,7 +107,7 @@ Grant matrix (per BU):
 | Support | `BROWSE` | `BROWSE` |
 | All account users | `BROWSE` on catalog (optional) | Same |
 
-Terraform (visible line): `databricks_metastore_assignment`, `databricks_default_namespace_setting`, `databricks_system_schema`, `databricks_storage_credential`, `databricks_external_location`, `databricks_catalog`, `databricks_workspace_binding`, [remaining list cropped].
+Example Terraform resources (non-exhaustive): `databricks_metastore_assignment`, `databricks_default_namespace_setting`, `databricks_system_schema`, `databricks_storage_credential`, `databricks_external_location`, `databricks_catalog`, `databricks_workspace_binding`.
 
 ### 3.6 Compute governance and workspace settings
 

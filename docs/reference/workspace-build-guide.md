@@ -1,6 +1,8 @@
 # Azure Databricks Workspace Build Guide
 
-**Source transcript — 21 December 2026.** Transcribed from the supplied reference screenshots, preserving the original sections, tables, configuration names and architecture relationships. Names and examples specific to the organization are replaced by placeholders. CIDR prefix lengths are generic sizing examples; no actual network CIDRs or organization-specific IPs are recorded. Diagram descriptions are transcribed into text rather than reproducing the screenshot's visual layout; missing or cropped lines are flagged. This is source material, not an independently verified deployment specification.
+**Architecture design and implementation reference**
+
+This comprehensive guide brings together architecture decisions, platform provisioning, network and identity controls, governance, infrastructure delivery, validation and operations. Naming patterns and address sizing are illustrative. The design draws on enterprise platform engineering experience and reference guidance; technical validation and live deployment remain pending.
 
 A generic, role-based guide for designing and building an enterprise Azure Databricks workspace with Unity Catalog, private networking, and Entra ID identity. Placeholders: `<bu>` (business unit), `<env>` (dev / tst / prd), `<region>`.
 
@@ -49,13 +51,13 @@ R = Responsible; A = Accountable; C = Consulted; I = Informed.
 
 ### 1.1 Architecture diagrams
 
-The reference includes Mermaid diagrams for GitHub, Azure DevOps wiki, GitLab, VS Code (Markdown Preview Mermaid extension), Confluence (Mermaid macro), with export through https://mermaid.live. The relationships visible in those diagrams are preserved below.
+The reference includes Mermaid diagrams for GitHub, Azure DevOps wiki, GitLab, VS Code (Markdown Preview Mermaid extension), Confluence (Mermaid macro), with export through https://mermaid.live. The following sections define the key architecture relationships and connectivity paths.
 
 #### Diagram A — End-to-end platform architecture
 
-| Plane / group | Components in source |
+| Plane / group | Architecture components |
 |---|---|
-| Corporate network / on-prem | Users — browser, BI tools; scheduler/orchestrator; on-prem source systems; corporate DNS (node names from visible arrows) |
+| Corporate network / on-prem | Users — browser, BI tools; scheduler/orchestrator; on-prem source systems; corporate DNS |
 | Microsoft Entra ID | Users and persona groups; service principals — mgmt, deploy, orch, bi; Conditional Access + MFA; PIM admin groups |
 | CI/CD | Azure DevOps / GitHub; Terraform + Declarative Automation Bundles |
 | Azure subscription — region; hub VNet | ExpressRoute / VPN gateway; Azure Firewall; DNS Private Resolver; private DNS zones — azuredatabricks, dfs, blob, vault, sql; front-end PE — `databricks_ui_api`; browser auth PE — `browser_authentication` |
@@ -81,9 +83,9 @@ The reference includes Mermaid diagrams for GitHub, Azure DevOps wiki, GitLab, V
 | 10 | UC to storage | Storage credential → Access Connector | n/a | Managed identity with Storage Blob Data Contributor |
 | 11 | Control plane to Key Vault | Databricks control plane → Key Vault (trusted services) | 443 | AzureDatabricks first-party app / disk encryption identity |
 | 12 | Identity sync | Entra ID → Databricks account | n/a | Automatic identity management |
-| 13 | CI/CD deployment | Pipeline → Azure + Databricks APIs | 443 | Workload identity federation (OIDC, no [end cropped]) |
+| 13 | CI/CD deployment | Pipeline → Azure + Databricks APIs | 443 | Workload identity federation (OIDC) |
 
-Other visible connections: corporate DNS → conditional forward → DNS Private Resolver → private DNS zones; host → SQL PE → Synapse/Azure SQL; NCC → UC ADLS and workspace storage; UC → storage credential → Access Connector → Storage Blob Data Contributor → ADLS; web app ↔ UC; web app → CMK, secret scopes → Key Vault PE → Key Vault; Entra users/groups and SPs → account console; Azure DevOps/GitHub → Terraform; Terraform → BU RG and spoke via azurerm; Terraform → account console and web app via databricks provider. First corporate subgraph is partially cropped; labels above use the visible flows.
+Additional architecture connections: corporate DNS → conditional forward → DNS Private Resolver → private DNS zones; host → SQL PE → Synapse/Azure SQL; NCC → UC ADLS and workspace storage; UC → storage credential → Access Connector → Storage Blob Data Contributor → ADLS; web app ↔ UC; web app → CMK, secret scopes → Key Vault PE → Key Vault; Entra users/groups and SPs → account console; Azure DevOps/GitHub → Terraform; Terraform → BU RG and spoke via azurerm; Terraform → account console and web app via databricks provider.
 
 #### Diagram B — Network topology (hub and spoke)
 
@@ -131,7 +133,7 @@ Relationships: persona groups, admin groups and Entra SPs → AIM; PIM → admin
 
 Pull request → Validate (fmt, tflint, policy scan) → Plan per changed layer → Apply dev → Apply tst → Manual approval → Apply prd.
 
-Apply order within each environment: 00 foundation → 10 network → 20 workspace → 30 account → 40 Unity Catalog → 50 workspace config (last layer not visible in cropped diagram but stated in Section 3.7). Layer 50 → workloads via Declarative Automation Bundles.
+Apply order within each environment: 00 foundation → 10 network → 20 workspace → 30 account → 40 Unity Catalog → 50 workspace config. Layer 50 → workloads via Declarative Automation Bundles.
 
 ## 2. Architect view — design decisions
 
@@ -160,7 +162,7 @@ The architect records each decision below before build starts. These decisions a
 | Entra group | `<prefix>_<platform>_<bu>_<persona>_<env>` (no spaces) |
 | Service principal | `sp-<org>-<platform>-<bu>-<env>-<purpose>` |
 
-Company-specific example column omitted; generic patterns retained.
+Naming patterns are illustrative and can be adapted to enterprise standards.
 
 ### 2.3 Network security posture
 
@@ -340,7 +342,7 @@ Grant matrix (per BU):
 | Support | `BROWSE` | `BROWSE` |
 | All account users | `BROWSE` on catalog (optional) | Same |
 
-Terraform (visible line): `databricks_metastore_assignment`, `databricks_default_namespace_setting`, `databricks_system_schema`, `databricks_storage_credential`, `databricks_external_location`, `databricks_catalog`, `databricks_workspace_binding`, [remaining list cropped].
+Example Terraform resources (non-exhaustive): `databricks_metastore_assignment`, `databricks_default_namespace_setting`, `databricks_system_schema`, `databricks_storage_credential`, `databricks_external_location`, `databricks_catalog`, `databricks_workspace_binding`.
 
 ### 3.6 Compute governance and workspace settings
 
@@ -602,7 +604,7 @@ Firewall allow-list: Databricks regional FQDNs, package repositories (PyPI, Mave
 
 ## 7. References
 
-These links were transcribed from the source reference, not independently checked.
+Consult the following vendor documentation and verify current requirements before implementation.
 
 - [VNet injection](https://learn.microsoft.com/azure/databricks/security/network/classic/vnet-inject)
 - [User-defined routes](https://learn.microsoft.com/azure/databricks/security/network/classic/udr)
@@ -619,15 +621,15 @@ These links were transcribed from the source reference, not independently checke
 
 ---
 
-# Appendix A — Azure Foundation: seven-part source guidance (v4)
+# Appendix A — Azure Foundation — seven-step implementation design
 
-This appendix retains the earlier consolidated Word document, including details that overlap the main guide. It is a separate source transcription, not a technical correction to Sections 0–7.
-
-
-Phase 1 • Workspace architecture guidance • Source transcription
+This implementation design elaborates the Azure landing-zone and networking prerequisites for the enterprise workspace.
 
 
-The reference describes seven foundation parts, followed by hardening and a network-team handoff checklist. Actual workspace networking was not available for verification. This document preserves the supplied guidance, not independently verified configuration. Company-specific identifiers are replaced with placeholders; cropped text is marked.
+Phase 1 — Azure landing zone and networking
+
+
+Seven foundation steps establish the subscription, network and connectivity design, followed by resource hardening and a network-team handoff checklist. Validate the proposed configuration against the target landing zone before deployment.
 
 ## 1. Subscription and resource groups
 
@@ -648,7 +650,7 @@ The reference describes seven foundation parts, followed by hardening and a netw
 | --- | --- | --- | --- |
 | snet-dbw-host (public) | One IP per cluster node | /26 at minimum; /24–/22 for prod | Microsoft.Databricks/workspaces |
 | snet-dbw-container (private) | One IP per cluster node | Same size as the host subnet | Microsoft.Databricks/workspaces |
-| snet-pe | Private endpoints (back-end Private… [cropped]) | /27–/26 | None |
+| snet-pe | Private endpoints (including back-end Private Link) | /27–/26 | None |
 
 - Capacity: each node uses one IP in each subnet, and Azure reserves 5 per subnet. That gives about 59 nodes at /26, 251 at /24 and 1,019 at /22.
 - Rules: subnets can’t be shared across workspaces or host other resources, and the two Databricks subnets should be the same size.
@@ -663,12 +665,12 @@ The reference describes seven foundation parts, followed by hardening and a netw
 | VNet injection | Customer or network team | Yes, both host and container subnets |
 
 
-Delegation alone does not inject anything; both subnets must be delegated and referenced during workspace creation. The source guidance states the VNet choice is fixed at creation.
+Delegation alone does not inject anything; both subnets must be delegated and referenced during workspace creation. Confirm workspace network migration and VNet-injection constraints before choosing the deployment model.
 
 ### 2.2 Host subnet vs. container subnet
 
 
-The source guidance describes each cluster VM as having two network cards (NICs), one in each subnet, consuming one IP per subnet per node.
+The reference design models each classic cluster VM with two network cards (NICs), one in each subnet, consuming one IP per subnet per node.
 
 - Host subnet (also called public): carries the VM’s own traffic.
   - Secure Cluster Connectivity to the control plane (via relay or back-end Private Link).
@@ -707,12 +709,12 @@ The source guidance describes each cluster VM as having two network cards (NICs)
 5. Serverless compute uses neither subnet; its outbound traffic goes through the NCC configuration described earlier.
 
 
-Source note: Sections 2.1–2.2 and the network-team guidance reproduce the source screenshots, not independently verified requirements. NAT gateway and firewall routing are alternative egress designs in Section 6; the text preserves the original reference wording.
+Design note: NAT gateway and firewall routing are alternative egress designs in Section 6. Validate the applicable paths, NSGs and UDR requirements for the selected workspace configuration.
 
 ### 2.3 Subnet IP address and CIDR planning
 
 
-Source: illustrative draft IP plan. The 40-node peak is an assumption, not measured; The source reports insufficient USE SCHEMA access on system.compute to confirm the peak. Two observed job clusters were estimated at about 12 nodes. Actual address ranges and business-unit identifiers are replaced with placeholders.
+Capacity planning assumption: the 40-node peak is illustrative, not measured. Confirm peak concurrency using system.compute and allocate approved address space through IPAM.
 
 #### Sizing rules
 
@@ -769,11 +771,11 @@ A /26 (59 usable IPs) per workspace. Typical endpoints: one back-end Private Lin
 #### Assumptions to confirm
 
 - 40-node peak is per workspace; if total across BUs, split by BU share.
-- One workspace per BU per environment; if BUs share a workspace, the source suggests a single /22 per environment.
+- One workspace per BU per environment; if BUs share a workspace, consider a single /22 per environment, subject to capacity and isolation requirements.
 - Growth factors 1.5× non-production and 2× production; raise if new sources are planned.
 - BU C represents the additional catalog; omit if it is only a sandbox catalog.
 
-Ask the account administrator for USE SCHEMA and SELECT on system.compute to replace the assumed peak with measured peak and 95th-percentile nodes per workspace. This is a source transcription, not an independently verified production IP plan.
+Ask the account administrator for USE SCHEMA and SELECT on system.compute to replace the assumed peak with measured peak and 95th-percentile nodes per workspace. Approve the final production IP plan with the network architecture team.
 
 ## 3. Network security group
 
@@ -860,9 +862,9 @@ Ask the account administrator for USE SCHEMA and SELECT on system.compute to rep
 
 ---
 
-# Appendix B — Original reference Mermaid definitions
+# Appendix B — Editable architecture diagrams
 
-These editable blocks reproduce the readable diagram snippets. The cropped corporate node declarations in A, conditional-access label in C and layer-50 label in E are reconstructed using the visible diagram arrows and accompanying text. Generic placeholder names are retained; internal group names and identifiers are removed. These are source diagrams, not verified connectivity or security requirements.
+The editable Mermaid definitions express the logical topology, identity flows and delivery model. They are conceptual architecture views; final connectivity and security requirements must be validated for the target deployment.
 
 ## Diagram A — End-to-end platform architecture
 

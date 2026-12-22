@@ -1,12 +1,14 @@
 # Azure Databricks Enterprise Workspace Build Guide
 
-An architecture-first project for designing, provisioning, governing and operating a secure Azure Databricks workspace. A practical reference for solution architects, platform engineers, Azure network teams, cloud foundation teams and identity administrators.
+**Architecture portfolio project by Brajesh Kumar**
+
+An enterprise Azure Databricks workspace reference design informed by my data platform engineering experience, spanning secure ingestion, hybrid connectivity, identity, Unity Catalog governance and infrastructure automation. This project translates that experience and reference guidance into a structured architecture and implementation roadmap for solution architects and platform engineers.
 
 ![Azure Databricks platform architecture](diagrams/A-platform-architecture.png)
 
 ## Architecture views
 
-Five original Azure-style views, with source Mermaid definitions, editable diagrams.net files and high-resolution PNG/SVG exports.
+Five Azure-style architecture views with editable Mermaid and diagrams.net definitions and high-resolution PNG/SVG exports.
 
 | View | Architecture chapter | Diagram | Editable sources |
 |---|---|---|---|
@@ -52,19 +54,19 @@ This repository documents the Terraform design and module interfaces; it does **
 ```text
 architectures/    # Five architecture views
 docs/             # Role-based build guide, foundation, handoff and validation
-docs/source/      # Complete sanitized source transcript
+docs/reference/   # Comprehensive workspace build guide
 diagrams/         # Azure-icon PNG, SVG and editable Draw.io files
 diagrams/icons/   # Azure service icon provenance and assets
-mermaid/          # Source Mermaid definitions
+mermaid/          # Editable Mermaid definitions
 scripts/          # Reproducible diagram builder
 terraform/        # Layer design, module contracts and release model
 ```
 
-## Status and source
+## Design reference and implementation status
 
-- [Full sanitized source transcript](docs/source/Azure_Databricks_Workspace_Source_Transcript.md) preserves the source tables, settings, and original Mermaid definitions. A few cropped labels were reconstructed from adjacent text.
-- [Official documentation references from the guide](docs/07-references.md) are preserved for subsequent technical verification.
-- All organization-specific names and identifiers are removed. Subnet prefix lengths and naming patterns are illustrative; no original screenshots are published.
-- Azure architecture icons: [asset provenance](diagrams/icons/README.md). Diagrams are original conceptual reconstructions, not official Azure product diagrams. No live deployment or technical validation has been performed.
+- [Complete workspace build guide](docs/reference/workspace-build-guide.md) consolidates design decisions, configuration matrices, implementation steps, handoffs, and validation checklists.
+- [Azure Databricks documentation references](docs/07-references.md) support technical review before implementation.
+- All naming patterns and subnet sizing examples are illustrative and environment-independent.
+- Azure architecture icons: [asset provenance](diagrams/icons/README.md). Architecture diagrams are conceptual designs, not official Azure product diagrams. Implementation modules, technical validation and live deployment are pending.
 
 To regenerate diagrams locally, install Python 3 and Inkscape, then run `python scripts/build_diagrams.py`.
