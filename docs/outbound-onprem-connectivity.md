@@ -4,7 +4,7 @@ Use this pattern to open an approved destination port from an Azure workload sub
 
 ## Combined configuration
 
-![NSG, UDR and Firewall](../diagrams/nsg-udr-firewall-portal-mockup.svg)
+![NSG, UDR and Firewall](../diagrams/combined-azure-original.svg)
 
 ## NSG configuration
 
