@@ -2,6 +2,18 @@
 
 Use this pattern to open an approved destination port from an Azure workload subnet through a central firewall in the connectivity subscription and ExpressRoute private peering. Oracle JDBC is one example.
 
+## Combined configuration
+
+![NSG, UDR and Firewall](../diagrams/nsg-udr-firewall-portal-mockup.svg)
+
+## NSG configuration
+
+![NSG outbound rule](../diagrams/nsg-portal-mockup.svg)
+
+## UDR configuration
+
+![UDR route](../diagrams/udr-portal-mockup.svg)
+
 ## Azure Firewall configuration
 
 ![Azure Firewall network rule portal mock-up](../diagrams/firewall-network-rule-portal-mockup.svg)
