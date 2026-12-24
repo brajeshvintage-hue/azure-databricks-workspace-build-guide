@@ -112,7 +112,9 @@ Example Terraform resources (non-exhaustive): `databricks_metastore_assignment`,
 ### 3.6 Compute governance and workspace settings
 
 - Cluster policies: personal, shared, job, power-user — with mandatory tags, auto-termination, allowed node types and max workers.
-- SQL warehouses: serverless Pro per BU, with auto-stop and size limits; `CAN_USE` granted to groups.
+- SQL warehouses: Serverless per BU when supported and approved, or Pro for classic networking requirements; configure auto-stop and sizing limits and grant `CAN USE` to approved groups.
+- For regulated financial services, select policies by workload (shared development, limited personal exploration, Dedicated risk modelling, scheduled reconciliation, or classic pipeline compute). Use policy CAN USE, approved runtime and node sizes, DBU/hour and per-user resource limits, mandatory chargeback tags, approved libraries and compliance review. BI users need SQL warehouse access, not unrestricted classic compute.
+- [Financial services compute policy scenarios and JSON examples](https://github.com/brajeshvintage-hue/azure-databricks-reference-architecture/blob/main/docs/enterprise-platform-implementation-walkthrough.md#financial-services-compute-policy-scenarios) — companion operational lab with architecture diagram and tests. [Client connectivity runbook](https://github.com/brajeshvintage-hue/azure-databricks-reference-architecture/blob/main/docs/databricks-client-connectivity-runbook.md).
 - Workspace settings: IP access lists (if public), token lifetime limits, audit/diagnostic log delivery, automatic cluster update maintenance window, Git folders.
 - Workloads deployed with Declarative Automation Bundles (dev / tst / prd targets), run as service principals.
 
