@@ -1,0 +1,40 @@
+digraph AzureDatabricks {
+ graph [bgcolor="#F7FAFC", pad="0.35", nodesep="0.45", ranksep="0.65", splines=ortho, fontname="DejaVu Sans", labelloc=t, label=<<FONT POINT-SIZE="24"><B>Azure Databricks — Account, Workspace &amp; Metastore</B></FONT><BR/><FONT POINT-SIZE="13" COLOR="#516174">Illustrative enterprise deployment • one identity tenant, multiple subscriptions and regions</FONT>>];
+ node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=13, margin="0.20,0.13", color="#A9BDD1", fillcolor="white", fontcolor="#132B42"];
+ edge [color="#7892AA", penwidth=1.8, arrowsize=0.75];
+ tenant [label=<<B>Microsoft Entra ID tenant</B><BR/><FONT POINT-SIZE="11">Organization identity boundary</FONT>>, fillcolor="#DCEEFF", color="#3B8CD8"];
+ account [label=<<B>Databricks account</B><BR/><FONT POINT-SIZE="11">One shared Account ID</FONT>>, fillcolor="#FFE8E1", color="#E65A42"];
+ mg [label=<<B>Azure management groups</B><BR/><FONT POINT-SIZE="11">Subscription governance</FONT>>, fillcolor="#DCEEFF", color="#3B8CD8"];
+ tenant -> mg; tenant -> account [color="#E65A42"];
+ {rank=same; mg; account;}
+ subgraph cluster_azure {
+   label="";
+   style="rounded,filled"; color="#C5DDF4"; fillcolor="#EFF7FF"; fontcolor="#1766A1"; fontsize=15; fontname="DejaVu Sans"; margin=20;
+   suba [label=<<B>Subscription A</B><BR/><FONT POINT-SIZE="11">Development</FONT>>, fillcolor="#E0EFFF", color="#76AADC"];
+   subb [label=<<B>Subscription B</B><BR/><FONT POINT-SIZE="11">Production / DR</FONT>>, fillcolor="#E0EFFF", color="#76AADC"];
+   wsdev [label=<<B>DEV workspace</B><BR/><FONT POINT-SIZE="11">Canada Central</FONT>>];
+   wsprod [label=<<B>PROD workspace</B><BR/><FONT POINT-SIZE="11">Canada Central</FONT>>];
+   wsdr [label=<<B>DR workspace</B><BR/><FONT POINT-SIZE="11">Canada East</FONT>>];
+   {rank=same; suba; subb;}
+   {rank=same; wsdev; wsprod; wsdr;}
+   suba -> wsdev; subb -> wsprod; subb -> wsdr;
+ }
+ subgraph cluster_uc {
+   label="";
+   style="rounded,filled"; color="#F4BEB1"; fillcolor="#FFF5F2"; fontcolor="#B8432E"; fontsize=15; fontname="DejaVu Sans"; margin=20;
+   mc [label=<<B>Metastore: Canada Central</B><BR/><FONT POINT-SIZE="11">Shared by DEV and PROD</FONT>>, fillcolor="#FFE8E1", color="#E65A42"];
+   me [label=<<B>Metastore: Canada East</B><BR/><FONT POINT-SIZE="11">Regional DR governance</FONT>>, fillcolor="#FFE8E1", color="#E65A42"];
+   cc [label=<<B>DEV catalog</B>  |  <B>PROD catalog</B><BR/><FONT POINT-SIZE="11">Privileges + workspace bindings</FONT>>];
+   ce [label=<<B>DR catalog</B><BR/><FONT POINT-SIZE="11">Separate regional metadata</FONT>>];
+   {rank=same; mc; me;}
+   {rank=same; cc; ce;}
+   mc -> cc [color="#E65A42"]; me -> ce [color="#E65A42"];
+ }
+ mg -> suba; mg -> subb;
+ account -> mc [color="#E65A42"]; account -> me [color="#E65A42"];
+ wsdev -> mc [style=dashed,color="#16865D",penwidth=2.4];
+ wsprod -> mc [style=dashed,color="#16865D",penwidth=2.4];
+ wsdr -> me [style=dashed,color="#16865D",penwidth=2.4];
+ legend [shape=plaintext, label=<<FONT POINT-SIZE="12" COLOR="#16865D"><B>Blue = Azure resources    •    Red = Databricks governance    •    Green dashed = workspace assignment</B></FONT><BR/><FONT POINT-SIZE="11" COLOR="#516174">Same account and region can share a metastore across subscriptions; assignment must be configured.</FONT>>];
+ cc -> legend [style=invis]; ce -> legend [style=invis];
+}

@@ -6,6 +6,8 @@ Storage credentials, external locations, catalog and schema ownership, grants an
 
 ## Explore the implementation guidance
 
+- [Account, workspace and regional metastore hierarchy](F-account-workspace-metastore.md)
+
 - [Related guide chapter](../docs/03-platform-engineer-build.md)
 - [Full architecture flow tables](../docs/01-reference-architecture.md)
 - [Complete workspace build guide](../docs/reference/workspace-build-guide.md)

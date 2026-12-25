@@ -1,0 +1,20 @@
+flowchart TB
+    T[Microsoft Entra ID tenant]
+    T --> A[Azure management groups]
+    T --> D[Databricks account - shared Account ID]
+    subgraph AZ[Azure resources]
+      A --> S1[Subscription A - DEV]
+      A --> S2[Subscription B - PROD and DR]
+      S1 --> W1[DEV workspace - Canada Central]
+      S2 --> W2[PROD workspace - Canada Central]
+      S2 --> W3[DR workspace - Canada East]
+    end
+    subgraph UC[Unity Catalog governance]
+      D --> M1[Metastore - Canada Central]
+      D --> M2[Metastore - Canada East]
+      M1 --> C1[DEV and PROD catalogs]
+      M2 --> C2[DR catalog]
+    end
+    W1 -. Assigned to .-> M1
+    W2 -. Assigned to .-> M1
+    W3 -. Assigned to .-> M2

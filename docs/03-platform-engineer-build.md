@@ -9,7 +9,11 @@ All steps should be implemented as code (Terraform) and run by a platform servic
 - Resource group, Key Vault and keys available.
 - Platform service principal with Contributor on the resource group, Network Contributor on the VNet (or custom role with `subnets/join/action` and `subnets/write`), Databricks account admin.
 
-### 3.2 Create the workspace
+### 3.2 Account discovery and workspace provisioning
+
+Before creating the workspace, confirm the Entra tenant, existing Databricks account ID, target subscription and regional metastore. See [Account, workspace and metastore hierarchy](../architectures/F-account-workspace-metastore.md) for the complete architecture, cross-subscription example, account onboarding and validation checklist.
+
+#### Create the workspace
 
 | Setting | Value | Terraform (`azurerm_databricks_workspace`) |
 |---|---|---|

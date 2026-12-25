@@ -8,7 +8,7 @@ An enterprise Azure Databricks workspace reference design informed by my data pl
 
 ## Architecture views
 
-Five Azure-style architecture views with editable Mermaid and diagrams.net definitions and high-resolution PNG/SVG exports.
+Six architecture views with editable sources and high-resolution diagrams. View F includes the original PNG and Mermaid/Graphviz source.
 
 | View | Architecture chapter | Diagram | Editable sources |
 |---|---|---|---|
@@ -17,6 +17,7 @@ Five Azure-style architecture views with editable Mermaid and diagrams.net defin
 | C | [Identity and access](architectures/C-identity.md) | [PNG](diagrams/C-identity.png) | [Mermaid](mermaid/C-identity.mmd) · [Draw.io](diagrams/C-identity.drawio) · [SVG](diagrams/C-identity.svg) |
 | D | [Unity Catalog](architectures/D-unity-catalog.md) | [PNG](diagrams/D-unity-catalog.png) | [Mermaid](mermaid/D-unity-catalog.mmd) · [Draw.io](diagrams/D-unity-catalog.drawio) · [SVG](diagrams/D-unity-catalog.svg) |
 | E | [Deployment architecture](architectures/E-deployment.md) | [PNG](diagrams/E-deployment.png) | [Mermaid](mermaid/E-deployment.mmd) · [Draw.io](diagrams/E-deployment.drawio) · [SVG](diagrams/E-deployment.svg) |
+| F | [Account, workspace and metastore hierarchy](architectures/F-account-workspace-metastore.md) | [PNG](diagrams/F-account-workspace-metastore.png) | [Mermaid](mermaid/F-account-workspace-metastore.mmd) · [Graphviz](diagrams/F-account-workspace-metastore.dot) |
 
 ## Implementation roadmap
 
@@ -52,7 +53,7 @@ This repository documents the Terraform design and module interfaces; it does **
 ## Repository layout
 
 ```text
-architectures/    # Five architecture views
+architectures/    # Six architecture views
 docs/             # Role-based build guide, foundation, handoff and validation
 docs/reference/   # Comprehensive workspace build guide
 diagrams/         # Azure-icon PNG, SVG and editable Draw.io files
@@ -69,4 +70,4 @@ terraform/        # Layer design, module contracts and release model
 - All naming patterns and subnet sizing examples are illustrative and environment-independent.
 - Azure architecture icons: [asset provenance](diagrams/icons/README.md). Architecture diagrams are conceptual designs, not official Azure product diagrams. Implementation modules, technical validation and live deployment are pending.
 
-To regenerate diagrams locally, install Python 3 and Inkscape, then run `python scripts/build_diagrams.py`.
+To regenerate views A–E locally, install Python 3 and Inkscape, then run `python scripts/build_diagrams.py`. For view F, use Graphviz: `dot -Tpng -Gdpi=150 diagrams/F-account-workspace-metastore.dot -o diagrams/F-account-workspace-metastore.png`.
